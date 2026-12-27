@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用案件管理系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>通用案件管理系统</strong>
+    <span class="user">当前用户：某用户</span>
+  </header>
+  <div class="layout">
+    <!-- 左侧导航：由 app.js 的 renderNav() 填充 -->
+    <nav id="nav" class="sidebar"></nav>
+    <!-- 主区域：工作台列表或三栏详情 -->
+    <main id="main"></main>
+  </div>
+
+  <dialog id="createDialog">
+    <form id="createForm">
+      <h2>新建案件</h2>
+      <label>业务模块<select name="module" id="moduleSelect"></select></label>
+      <label>标题<input name="title" required></label>
+      <label>优先级<select name="priority"><option>P0</option><option>P1</option><option selected>P2</option><option>P3</option></select></label>
+      <div id="dynamicFields"></div>
+      <div class="actions">
+        <button type="button" id="cancelCreate">取消</button>
+        <button class="primary">提交案件</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
